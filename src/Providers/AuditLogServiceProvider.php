@@ -95,5 +95,10 @@ final class AuditLogServiceProvider extends ServiceProvider
                 PruneAuditLogsCommand::class,
             ]);
         }
+
+        $config = $this->app->make(ConfigRepository::class);
+        if ((bool) $config->get('audit-log.dashboard.enabled', false)) {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        }
     }
 }

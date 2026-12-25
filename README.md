@@ -106,12 +106,19 @@ All options (table name, DB connection, excluded fields, IP/User-Agent capture, 
 - Neutralizes CSV formula injection (`=`, `+`, `-`, `@`) on exports.
 - **Immutability boundary**: Application-level hooks prevent Eloquent mutations, but do not stop direct SQL superuser modifications. See [docs/architecture.md](docs/architecture.md) and [SECURITY.md](SECURITY.md).
 
-## Testing
+## Full-Stack Audit Dashboard (Laravel + React + Inertia + TypeScript + Tailwind + Vite)
+
+Enable the tenant-isolated Audit Dashboard API in `config/audit-log.php` (`'dashboard' => ['enabled' => true, 'middleware' => ['web', 'auth']]`), then build the frontend:
 
 ```bash
 composer test
 composer analyse
 composer format:test
+
+npm install
+npm run typecheck
+npm run test
+npm run build
 ```
 
 ## Compatibility
