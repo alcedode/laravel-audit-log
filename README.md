@@ -1,13 +1,35 @@
 # laravel-audit-log
 
 [![Tests](https://github.com/alcedode/laravel-audit-log/actions/workflows/tests.yml/badge.svg)](https://github.com/alcedode/laravel-audit-log/actions/workflows/tests.yml)
-[![PHP Version](https://img.shields.io/badge/php-%5E8.2-777BB4.svg)](https://www.php.net/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-11%20%7C%2012-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Inertia.js](https://img.shields.io/badge/Inertia.js-2-9553E9)](https://inertiajs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PHPStan](https://img.shields.io/badge/PHPStan-Level%208-2A5298)](phpstan.neon)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/alcedode/laravel-audit-log)](https://github.com/alcedode/laravel-audit-log/releases)
 
-Security-focused, multi-tenant audit logging package for Laravel applications with sensitive-field filtering, async queueing, export, and retention policies.
+Security-focused, multi-tenant audit logging package for Laravel applications with sensitive-field filtering, async queueing, formula-safe exports, retention policies, and an integrated React + Inertia.js + TypeScript audit dashboard.
 
 > [Versão em Português](README.pt.md)
+
+## Tech Stack & Verified Test Coverage
+
+| Layer | Technologies | Verification |
+| --- | --- | --- |
+| Backend Package | PHP 8.2–8.4 (`strict_types`), Laravel 11/12, Eloquent, Queues | 10 PHPUnit tests (40 assertions), PHPStan Level 8, Pint PSR-12 |
+| Full-Stack UI | React 19, Inertia.js 2, TypeScript (strict), Tailwind CSS 4, Vite 6 | `tsc --noEmit`, Vitest + React Testing Library, `vite build` |
+
+| Promised Capability | Verified In |
+| --- | --- |
+| Sensitive-field filtering & recursive redaction (`password`, `token`, `secret`, `authorization`) | [`tests/Unit/SensitiveDataSanitizerTest.php`](tests/Unit/SensitiveDataSanitizerTest.php) |
+| Model lifecycle auditing (`created`, `updated`, `soft_deleted`, `restored`) & before/after diffs | [`tests/Feature/AuditLoggingTest.php`](tests/Feature/AuditLoggingTest.php) |
+| Strict multi-tenant isolation & application-level immutability enforcement | [`tests/Feature/TenantIsolationAndSecurityTest.php`](tests/Feature/TenantIsolationAndSecurityTest.php) |
+| Cross-tenant HTTP API isolation (`404` on other tenant's event ID) & tenant-scoped CSV export | [`tests/Feature/AuditDashboardControllerTest.php`](tests/Feature/AuditDashboardControllerTest.php) |
+| Queued async writes, CSV formula-injection neutralization, & retention pruning (`audit-log:prune`) | [`tests/Feature/QueueExportRetentionTest.php`](tests/Feature/QueueExportRetentionTest.php) |
+| React + Inertia Audit Timeline & Diff Inspector UI | [`resources/js/__tests__/AuditDashboard.test.tsx`](resources/js/__tests__/AuditDashboard.test.tsx) |
 
 ## Problem It Solves
 
